@@ -1,0 +1,52 @@
+{
+  "cwd": "/home/user/dev/fancy-bash",
+  "session_id": "abc123",
+  "transcript_path": "/home/user/.claude/projects/x/abc123.jsonl",
+  "model": {
+    "id": "claude-opus-4-8",
+    "display_name": "Opus 4.8"
+  },
+  "workspace": {
+    "current_dir": "/home/user/dev/fancy-bash",
+    "project_dir": "/home/user/dev/fancy-bash",
+    "added_dirs": []
+  },
+  "version": "2.1.207",
+  "output_style": {
+    "name": "default"
+  },
+  "cost": {
+    "total_cost_usd": 0.4212,
+    "total_duration_ms": 252000,
+    "total_api_duration_ms": 41000,
+    "total_lines_added": 156,
+    "total_lines_removed": 23
+  },
+  "context_window": {
+    "total_input_tokens": 155000,
+    "total_output_tokens": 12000,
+    "context_window_size": 1000000,
+    "used_percentage": 73,
+    "remaining_percentage": 69,
+    "current_usage": {
+      "input_tokens": 52000,
+      "output_tokens": 1200,
+      "cache_creation_input_tokens": 5000,
+      "cache_read_input_tokens": 5000
+    }
+  },
+  "exceeds_200k_tokens": false,
+  "effort": {
+    "level": "high"
+  },
+  "rate_limits": {
+    "five_hour": {
+      "used_percentage": 23.5,
+      "resets_at": 1738425600
+    },
+    "seven_day": {
+      "used_percentage": 41.2,
+      "resets_at": 1738857600
+    }
+  }
+}

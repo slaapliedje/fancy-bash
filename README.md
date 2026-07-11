@@ -2,10 +2,7 @@
 
 A Claude Code `statusLine`: powerline bar + a tiered context-compaction warning.
 
-```
-󰚩 Opus 4.8  󰍛 ████░░░░ 73%   main *3  󰄔 $5.53 · 24m57s  󰥔 5h 31% · 7d 19%  ± +853 -38
- context 73% — /compact soon
-```
+![the status bar at each context tier, and on a narrow terminal](docs/screenshot.png)
 
 The warning line is silent below 70%, yellow to 85%, and above that inverts to a
 full-width red bar. The context segment shifts green → yellow → red on the same
@@ -56,6 +53,15 @@ That exercises the actual porcelain-v2 parsing instead of mocking it.
 
 `fixtures/real-v2.1.207.json` is a genuine captured blob. Prefer it over the
 hand-written fixtures when checking a schema assumption.
+
+The README screenshot is generated, not cropped from a terminal — `tools/screenshot.py`
+runs the real script, parses the ANSI it emits, and draws it with the Nerd Font. Rerun
+it after changing colors, glyphs, or the drop order, or the picture starts advertising a
+bar the code no longer produces:
+
+```sh
+python3 tools/screenshot.py
+```
 
 ## Things that will bite you
 

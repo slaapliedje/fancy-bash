@@ -11,7 +11,10 @@
 # ${#str} counts BYTES under LC_ALL=C and CHARACTERS under UTF-8. Every Nerd Font
 # glyph is 3 bytes, so under C the width budget reads ~2x wide and drops segments
 # on a terminal that had room. Claude Code's spawn env is not guaranteed.
-export LC_ALL=${LC_ALL:-C.UTF-8}
+# Unconditional: `${LC_ALL:-C.UTF-8}` would keep an inherited LC_ALL=C, which is
+# exactly the case this line exists for. It also pins LC_NUMERIC, so printf '%.2f'
+# never meets a comma-decimal locale.
+export LC_ALL=C.UTF-8
 
 # NOT set -e: (( x += 0 )) returns 1 when the result is zero, which would abort
 # the render mid-string.
@@ -259,12 +262,21 @@ if [[ -n $COST ]]; then
 fi
 
 # rate_limits may be absent entirely (some auth types) — drop the segment silently.
+# Each window can also be absent on its own: v2.1.335 sent seven_day with no
+# five_hour. Show only the windows that arrived — num "" is 0, and "5h 0%" for a
+# window nobody reported is a lie, not a default.
 if [[ -n $RL5 || -n $RL7 ]]; then
-  num "$RL5"; r5=$R
-  num "$RL7"; r7=$R
   SEG_BG[rate]=$C_SAPPHIRE SEG_FG[rate]=$C_TEXT
-  put rate full  "$I_RATE 5h $r5% · 7d $r7%"
-  put rate short "$I_RATE $r5/$r7%"
+  if [[ -n $RL5 && -n $RL7 ]]; then
+    num "$RL5"; r5=$R
+    num "$RL7"; r7=$R
+    put rate full  "$I_RATE 5h $r5% · 7d $r7%"
+    put rate short "$I_RATE $r5/$r7%"
+  elif [[ -n $RL5 ]]; then
+    num "$RL5"; put rate full "$I_RATE 5h $R%"   # short falls back to full
+  else
+    num "$RL7"; put rate full "$I_RATE 7d $R%"
+  fi
   SEG_DISPLAY+=(rate)
 fi
 

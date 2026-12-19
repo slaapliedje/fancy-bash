@@ -13,6 +13,11 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 
+# The width check below uses `wc -m`, which counts bytes under LC_ALL=C — pin the
+# harness's own locale so it can't misreport. (statusline.sh pins its own; check 9
+# feeds it LC_ALL=C on purpose.)
+export LC_ALL=C.UTF-8
+
 MODE=${1:-render}
 SL=./statusline.sh
 WIDTHS=(200 120 100 80 60 40)
@@ -167,6 +172,22 @@ if (( ms <= 35 )); then
 else
   fail "perf: ${ms}ms/render — baseline is ~23ms. A new \$(...) fork, or a second jq?"
 fi
+
+# 9. An inherited LC_ALL=C must not change a single byte of output. Under C, $'\U…'
+#    glyphs come out as literal "\U000F06A9" and ${#} counts bytes, so segments get
+#    dropped on a terminal with room. `${LC_ALL:-C.UTF-8}` once let this through.
+in=$(prep fixtures/real-v2.1.207.json)
+for w in 120 60; do
+  a=$(LC_ALL=C.UTF-8 COLUMNS=$w $SL < "$in")
+  b=$(LC_ALL=C       COLUMNS=$w $SL < "$in")
+  [[ $a == "$b" ]] && pass || fail "LC_ALL=C @ $w: output differs from C.UTF-8 — locale pin broken"
+done
+
+# 10. A missing rate-limit window is absent, not 0%. v2.1.335 sent seven_day only;
+#     num "" -> 0 once rendered it as "5h 0%".
+out=$(COLUMNS=120 $SL < "$(prep fixtures/real-v2.1.335.json)" | strip_ansi)
+if [[ $out == *'7d 38%'* && $out != *5h* ]]; then pass
+else fail "real-v2.1.335 (seven_day only): expected '7d 38%' and no 5h, got: $out"; fi
 
 printf '\n%s passed, %s failed\n' "$PASS" "$FAIL"
 (( FAIL == 0 )) || exit 1

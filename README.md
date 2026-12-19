@@ -44,15 +44,16 @@ the key.
 ```sh
 ./test.sh          # render every fixture in color at several widths — LOOK at it
 ./test.sh --raw    # same, through `cat -A`, to catch unbalanced escape sequences
-./test.sh --check  # automated gate: 449 assertions, exits nonzero on failure
+./test.sh --check  # automated gate: 482 assertions, exits nonzero on failure
 ```
 
 The git segment comes from a real `git status` call rather than the fixture JSON, so
 the harness stands up scratch repos and rewrites each fixture's `cwd` to point at one.
 That exercises the actual porcelain-v2 parsing instead of mocking it.
 
-`fixtures/real-v2.1.207.json` is a genuine captured blob. Prefer it over the
-hand-written fixtures when checking a schema assumption.
+`fixtures/real-v2.1.207.json` and `fixtures/real-v2.1.335.json` are genuine captured
+blobs (IDs and paths redacted). Prefer them over the hand-written fixtures when checking
+a schema assumption — and capture a fresh one when Claude Code has moved on a lot.
 
 The README screenshot is generated, not cropped from a terminal — `tools/screenshot.py`
 runs the real script, parses the ANSI it emits, and draws it with the Nerd Font. Rerun
@@ -71,7 +72,9 @@ Each of these was hit for real while building this. They are all load-bearing.
 and *characters* under UTF-8. Every Nerd Font glyph is 3 bytes, so under `C` the width
 budget reads roughly double and segments get dropped on a terminal that had plenty of
 room. Claude Code's spawn environment makes no promises, so `statusline.sh` exports
-`LC_ALL=C.UTF-8` on line one. Don't remove it.
+`LC_ALL=C.UTF-8` on line one — unconditionally, because an inherited `LC_ALL=C` is
+the very case it guards against. Don't remove it, and don't soften it to
+`${LC_ALL:-C.UTF-8}`.
 
 **A float in `(( ))` is a syntax error, not a zero.** `(( 23.5 > 70 ))` *kills the
 script* and blanks the bar. `cost.total_cost_usd` arrives as `5.332732799999999`, and
@@ -111,6 +114,9 @@ resets color and exits 0 — a nonzero exit can blank the bar.
 - String fields are stripped of control characters in `jq` (`gsub("[[:cntrl:]]";"")`),
   so a hostile branch name can't inject escapes. Use the POSIX class — the tempting
   `\x00-\x1f` range form silently eats alphanumerics.
+- `rate_limits` can be missing entirely, *or* missing one window: v2.1.335 sent
+  `seven_day` with no `five_hour`. The segment shows only the windows that arrived —
+  an absent window is not `0%`.
 - `model.display_name` is `"Opus 4.8 (1M context)"`; the parenthetical is stripped, as
   the context percentage already conveys it.
 - Width degradation is a greedy fit against *measured* content, not a breakpoint ladder:

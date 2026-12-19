@@ -1,0 +1,76 @@
+{
+  "session_id": "REDACTED",
+  "transcript_path": "/redacted.jsonl",
+  "cwd": "/home/user/dev/fancy-bash",
+  "scratchpad_dir": "/tmp/redacted",
+  "prompt_id": "REDACTED",
+  "effort": {
+    "level": "xhigh"
+  },
+  "session_name": "REDACTED",
+  "model": {
+    "id": "claude-opus-5-5",
+    "display_name": "Opus 5.5"
+  },
+  "workspace": {
+    "current_dir": "/home/user/dev/fancy-bash",
+    "project_dir": "/home/user/dev/fancy-bash",
+    "added_dirs": [],
+    "repo": {
+      "host": "github.com",
+      "owner": "user",
+      "name": "fancy-bash"
+    }
+  },
+  "version": "2.1.335",
+  "output_style": {
+    "name": "default"
+  },
+  "cost": {
+    "total_cost_usd": 0.5638471,
+    "total_duration_ms": 104445,
+    "total_api_duration_ms": 74051,
+    "total_lines_added": 0,
+    "total_lines_removed": 0
+  },
+  "context_window": {
+    "total_input_tokens": 61034,
+    "total_output_tokens": 205,
+    "context_window_size": 1000000,
+    "current_usage": {
+      "input_tokens": 2,
+      "output_tokens": 205,
+      "cache_creation_input_tokens": 806,
+      "cache_read_input_tokens": 60226
+    },
+    "used_percentage": 6,
+    "remaining_percentage": 94
+  },
+  "exceeds_200k_tokens": false,
+  "prompt_cache": {
+    "warm": true,
+    "caching_observed": true,
+    "ttl": "1h",
+    "expires_at": 1797723063,
+    "requests": 8,
+    "misses": 0,
+    "expected_rebuilds": 0,
+    "hit_ratio": 0.8964385002070784,
+    "cache_write_tokens": 41743,
+    "miss_recache_tokens": 0,
+    "last_miss_at": null,
+    "last_miss_cause": null,
+    "miss_causes": {},
+    "recache_tokens_if_cold": 61034
+  },
+  "fast_mode": false,
+  "thinking": {
+    "enabled": true
+  },
+  "rate_limits": {
+    "seven_day": {
+      "used_percentage": 38,
+      "resets_at": 1798171200
+    }
+  }
+}
